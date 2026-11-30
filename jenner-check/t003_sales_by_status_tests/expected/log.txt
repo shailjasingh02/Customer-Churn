@@ -1,0 +1,118 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          LIBNAME SAStele '.';
+NOTE: Library SASTELE assigned path=..
+5
+6          DATA sastele.NEW_WIRELESS_FIXED;
+7           INFILE DATALINES truncover;
+8           INPUT @1 Acctno $13.
+9                 @15 Actdt mmddyy10.
+10                @26 Deactdt mmddyy10.
+11                @41 DeactReason $6.
+12                @53 GoodCredit $2.
+13                @62 RatePlan 2.
+14                @65 DealerType $2.
+15                @73 Age 3.
+16                @79 Province $3.
+17                @84 Sales dollar8.2;
+18         format Actdt mmddyy10. Deactdt mmddyy10. Sales dollar8.2;
+19         DATALINES;
+80         ;
+81         RUN;
+NOTE: DATA SASTELE.NEW_WIRELESS_FIXED
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set SASTELE.NEW_WIRELESS_FIXED has 60 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+82
+83          DATA sastele.Age_Tenure_Segmentation;
+84         set sastele.New_Wireless_Fixed;
+85          format Sales_range $15.
+86                 Age_group $15.;
+87          If Sales < 100 then Sales_range= "<100";
+88          else if 100<= Sales <500 then Sales_range="100-500";
+89          else if 500<= Sales <=800 then Sales_range="500-800";
+90          else Sales_range="800 >";
+91
+92
+93          if Age <20 then Age_group="< 20";
+94          else if 20<= Age<=40 then Age_group="21-40";
+95          else if 41<= Age<=60 then Age_group="41-60";
+96          else if Age >60  then Age_group="60 > ";
+97
+98
+99
+100        /* Tenure=intck('day', Actdt, Deactdt);*/
+101        if deactdt ne '.'  then do ;
+102        tenure =intck('day',Actdt,Deactdt);
+103        end;
+104        else tenure = intck('day',actdt,'31Jan2001'd);
+105
+106
+107        if Tenure <=30 then Tenure_Grouped = "1 month or less";
+108        else if 31<= Tenure <= 90 then Tenure_Grouped = "1-3 months";
+109        else if 91<= Tenure <=180 then Tenure_Grouped = "3-6 months";
+110        else if 181<= Tenure <=270 then Tenure_Grouped = "6-9 months";
+111        else if 271<= Tenure <=365 then Tenure_Grouped = "9-12 months";
+112        else if 366<= Tenure <=545 then Tenure_Grouped = "1-1,5 years";
+113        else if  Tenure => 546 then Tenure_Grouped = " 1,5- 2 years";
+114
+115
+116        format Actdt mmddyy10. Deactdt mmddyy10. Status $20.;
+117        if Deactdt = '.' then Status= 'Active';
+118        else Status= 'Not_Active';
+119
+120        run;
+NOTE: DATA SASTELE.AGE_TENURE_SEGMENTATION
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      101:15   117:14
+NOTE: A missing value is less than every number, so comparisons were true for missing
+      values. To leave them out, write "not missing(x) and" before the comparison.
+      Each place is given by: (Number of times) at (Line):(Column).
+      4 at 93:9
+
+NOTE: There were 60 observations read from the data set SASTELE.NEW_WIRELESS_FIXED.
+NOTE: The data set SASTELE.AGE_TENURE_SEGMENTATION has 60 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+121
+122        proc glm data=sastele.age_tenure_segmentation;
+123        class status;
+124        model sales = status;*we want to predict status based on sales;
+125        means status / hovtest=levene(type=abs) welch;
+126        run;
+127
+128        proc ttest data=sastele.age_tenure_segmentation;
+NOTE: PROC GLM data=SASTELE.AGE_TENURE_SEGMENTATION
+
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+129        var sales;
+130        class status;
+131        run;
+NOTE: PROC TTEST data=SASTELE.AGE_TENURE_SEGMENTATION
+
+NOTE: ODS plot written: ./ods_output/ttest_summarypanel.svg
+NOTE: ODS plot written: ./ods_output/ttest_qqplot.svg
+NOTE: PROC TTEST ODS Graphics generated.
+NOTE: PROC TTEST statement used.
+132
+133
+134        /*in our case the equal variances are assumed, the row representing the Pooled difference is appropriate. */
+135
+136        /*Because p-value greater than 5% we fail to reject null hypotheses and get the coclustion
+137        that there is NO statisticall association between sales and status of the account  at 5% significant level*/
+138        /**/
+139
+140
+141
+142
+NOTE: ODS plot written: ./ods_output/glm_boxplot.svg
+NOTE: ODS plot written: ./ods_output/glm_boxplot1.svg

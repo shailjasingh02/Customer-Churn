@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_corr_tabulate",
+  "source_file": "Customer_Churn.sas",
+  "source_blob_sha": "9f96edbc5fb014d385e580003c56dba2a416f18d",
+  "source_commit": "05f595dbb678ec0439b2bf667fafb06bb9c1a5ab",
+  "notes": "PROC CORR and PROC TABULATE of Sales by Status, GoodCredit and age group; lines 1108-1132 of Customer_Churn.sas. The load step reads 60 rows of mock fixed-column data from DATALINES instead of the original text file, LIBNAME points at '.', and '< =' is written '<='; analysis statements otherwise as written."
+}

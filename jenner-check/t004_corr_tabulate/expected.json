@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-11-30T07:55:56.789879Z",
+  "_captured_run_id": "r_2453fb85a2a54577a7791c544a20bae3",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set SASTELE.NEW_WIRELESS_FIXED has 60 observations and 10 variables.",
+    "NOTE: There were 60 observations read from the data set SASTELE.NEW_WIRELESS_FIXED.",
+    "NOTE: The data set SASTELE.AGE_TENURE_SEGMENTATION has 60 observations and 15 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_sales_by_status_tests",
+  "source_file": "Customer_Churn.sas",
+  "source_blob_sha": "9f96edbc5fb014d385e580003c56dba2a416f18d",
+  "source_commit": "05f595dbb678ec0439b2bf667fafb06bb9c1a5ab",
+  "notes": "PROC GLM with Levene/Welch and PROC TTEST of Sales by account Status; lines 864-897 of Customer_Churn.sas. The load step reads 60 rows of mock fixed-column data from DATALINES instead of the original text file, LIBNAME points at '.', and '< =' is written '<='; analysis statements otherwise as written."
+}

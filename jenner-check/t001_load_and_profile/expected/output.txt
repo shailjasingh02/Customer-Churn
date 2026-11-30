@@ -1,0 +1,153 @@
+                                                   The Jenner System               07:55 Monday, November 30, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                      Data Set Name        SASTELE.NEW_WIRELESS_FIXED    Observations          60
+                      Member Type          DATA                          Variables             10
+                      Engine               PARQUET                       Indexes               0
+                      Created              11/30/2026 07:55:42           Deleted Observations  0
+                      Last Modified        11/30/2026 07:55:42           Compressed            NO
+                      Protection                                         Sorted                NO
+                      Data Set Type
+                      Label
+                      Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                   Filename           ././new_wireless_fixed.parquet
+                                   Inode Number       908743
+                                   Access Permission  rw-r--r--
+                                   File Size (bytes)  8511
+
+
+                                              Variables in Creation Order
+
+                                      #    Variable       Type    Len    Format
+
+                                      1    Acctno         Char     13
+                                      2    Actdt          Num       8    MMDDYY10.
+                                      3    Deactdt        Num       8    MMDDYY10.
+                                      4    DeactReason    Char      6
+                                      5    GoodCredit     Char      2
+                                      6    RatePlan       Num       8
+                                      7    DealerType     Char      2
+                                      8    Age            Num       8
+                                      9    Province       Char      3
+                                     10    Sales          Num       8    DOLLAR8.2
+
+                                                   The Jenner System               07:55 Monday, November 30, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                      Data Set Name        SASTELE.NEW_WIRELESS_FIXED    Observations          60
+                      Member Type          DATA                          Variables             10
+                      Engine               PARQUET                       Indexes               0
+                      Created              11/30/2026 07:55:42           Deleted Observations  0
+                      Last Modified        11/30/2026 07:55:42           Compressed            NO
+                      Protection                                         Sorted                NO
+                      Data Set Type
+                      Label
+                      Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                   Filename           ././new_wireless_fixed.parquet
+                                   Inode Number       908743
+                                   Access Permission  rw-r--r--
+                                   File Size (bytes)  8511
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                      #    Variable       Type    Len    Format
+
+                                      1    Acctno         Char     13
+                                      2    Actdt          Num       8    MMDDYY10.
+                                      8    Age            Num       8
+                                      3    Deactdt        Num       8    MMDDYY10.
+                                      4    DeactReason    Char      6
+                                      7    DealerType     Char      2
+                                      5    GoodCredit     Char      2
+                                      9    Province       Char      3
+                                      6    RatePlan       Num       8
+                                     10    Sales          Num       8    DOLLAR8.2
+
+                                                   The Jenner System               07:55 Monday, November 30, 2026     3
+
+                                                     Deact      Good     Rate    Dealer
+ Obs    Acctno                Actdt       Deactdt    Reason    Credit    Plan     Type     Age    Province       Sales
+
+   1    1000000000000    06/05/2000             .                Y         2       A1        .                 $742.72
+   2    1000000007919    09/07/1999    07/03/2000    COMP        Y         1       A1       33       QC         $99.83
+   3    1000000015838    10/19/2000    12/28/2000    NOSVC       Y         3       A1       53       AB        $775.45
+   4    1000000023757    10/10/1999    10/21/2000    COMP        Y         3       A1       30       NS        $347.71
+   5    1000000031676    08/22/2000             .                N         2       A1       47       QC        $535.29
+   6    1000000039595    03/23/1999    05/17/2000    NOSVC       N         3       A1       49       MB        $790.12
+   7    1000000047514    02/17/2000    06/05/2000    COMP        N         2       B2       49       MB        $391.09
+   8    1000000055433    10/16/2000    12/28/2000    COMP        N         3       B2       48       ON        $633.40
+   9    1000000063352    05/23/2000             .                N         1       A1       40       QC         $39.86
+  10    1000000071271    08/02/1999             .                N         2       A1       26       QC        $669.76
+
+                                                   The Jenner System               07:55 Monday, November 30, 2026     4
+
+                                                  The MEANS Procedure
+
+   Variable        Minimum       1st Pctl       5th Pctl      95th Pctl      90th Pctl      99th Pctl        Maximum
+   -----------------------------------------------------------------------------------------------------------------
+   Actdt     14245.0000000  14245.0000000  14288.0000000  14954.0000000  14920.0000000  14968.0000000  14968.0000000
+   Deactdt   14612.0000000  14612.0000000  14614.0000000  14972.0000000  14972.0000000  14972.0000000  14972.0000000
+   RatePlan      1.0000000      1.0000000      1.0000000      3.0000000      3.0000000      3.0000000      3.0000000
+   Age          20.0000000     20.0000000     21.0000000     69.0000000     67.0000000     74.0000000     74.0000000
+   Sales        30.9700000     30.9700000     66.4450000    802.9500000    749.1200000    881.0800000    881.0800000
+   -----------------------------------------------------------------------------------------------------------------
+
+                                   Variable       Std Dev  N Miss   N           Mode
+                                   -------------------------------------------------
+                                   Actdt      225.3306741       0  60  14326.0000000
+                                   Deactdt    115.6463859      38  22  14972.0000000
+                                   RatePlan     0.8668405       0  60      3.0000000
+                                   Age         15.4605384       4  56     26.0000000
+                                   Sales      245.4066615       0  60              .
+                                   -------------------------------------------------
+
+                                                   The Jenner System               07:55 Monday, November 30, 2026     5
+
+                                                  The MEANS Procedure
+
+                                               Variable        99th Pctl
+                                               -------------------------
+                                               Actdt       14968.0000000
+                                               Deactdt     14972.0000000
+                                               RatePlan        3.0000000
+                                               Age            74.0000000
+                                               Sales         881.0800000
+                                               -------------------------
+
+                                                   The Jenner System               07:55 Monday, November 30, 2026     6
+
+                                                  The MEANS Procedure
+
+             Variable          Minimum        90th Pctl        95th Pctl        99th Pctl          Maximum
+             ---------------------------------------------------------------------------------------------
+             Actdt       14245.0000000    14920.0000000    14954.0000000    14968.0000000    14968.0000000
+             Deactdt     14612.0000000    14972.0000000    14972.0000000    14972.0000000    14972.0000000
+             RatePlan        1.0000000        3.0000000        3.0000000        3.0000000        3.0000000
+             Age            20.0000000       67.0000000       69.0000000       74.0000000       74.0000000
+             Sales          30.9700000      749.1200000      802.9500000      881.0800000      881.0800000
+             ---------------------------------------------------------------------------------------------
+
+                                                   The Jenner System               07:55 Monday, November 30, 2026     7
+
+                                                  The MEANS Procedure
+
+                         Variable    N Miss          Minimum             Mean          Maximum
+                         ---------------------------------------------------------------------
+                         Actdt            0    14245.0000000    14605.4500000    14968.0000000
+                         Deactdt         38    14612.0000000    14839.9090909    14972.0000000
+                         RatePlan         0        1.0000000        2.1666667        3.0000000
+                         Age              4       20.0000000       42.9107143       74.0000000
+                         Sales            0       30.9700000      407.0451667      881.0800000
+                         ---------------------------------------------------------------------
+

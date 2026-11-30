@@ -1,0 +1,108 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          LIBNAME SAStele '.';
+NOTE: Library SASTELE assigned path=..
+5
+6          DATA sastele.NEW_WIRELESS_FIXED;
+7           INFILE DATALINES truncover;
+8           INPUT @1 Acctno $13.
+9                 @15 Actdt mmddyy10.
+10                @26 Deactdt mmddyy10.
+11                @41 DeactReason $6.
+12                @53 GoodCredit $2.
+13                @62 RatePlan 2.
+14                @65 DealerType $2.
+15                @73 Age 3.
+16                @79 Province $3.
+17                @84 Sales dollar8.2;
+18         format Actdt mmddyy10. Deactdt mmddyy10. Sales dollar8.2;
+19         DATALINES;
+80         ;
+81         RUN;
+NOTE: DATA SASTELE.NEW_WIRELESS_FIXED
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set SASTELE.NEW_WIRELESS_FIXED has 60 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+82
+83         proc contents data=sastele.NEW_WIRELESS_FIXED varnum;
+84         run;
+NOTE: PROC CONTENTS data=SASTELE.NEW_WIRELESS_FIXED
+
+85         PROC CONTENTS DATA= sastele.NEW_WIRELESS_FIXED;
+86         RUN;
+NOTE: PROC CONTENTS data=SASTELE.NEW_WIRELESS_FIXED
+
+87
+88
+89         PROC PRINT DATA=sastele.NEW_WIRELESS_FIXED(obs=10);
+90         	FORMAT Actdt mmddyy10. Deactdt mmddyy10. Sales dollar8.2 ;
+91         RUN;
+NOTE: PROC PRINT data=SASTELE.NEW_WIRELESS_FIXED
+
+NOTE: PROC PRINT completed: 10 observations printed, 10 variables
+92
+93         PROC MEANS  DATA=sastele.NEW_WIRELESS_FIXED min p1 p5 p95 p90 p99 max std nmiss n mode;
+94         RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+95
+96         /*One way to identify the outliers is to find the 99th percentile of data.*/;
+97         proc means data=sastele.NEW_WIRELESS_FIXED p99;
+98         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+99
+100        /*Now,systematically identify the extreme values for all of the numeric
+101        columns in our IMPORT data set.*/;
+102        proc means data=sastele.NEW_WIRELESS_FIXED min p90 p95 p99 max;
+103        var _numeric_;
+104        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+105        /*Another thing we need to deal with is the missing values.
+106
+107        Let's look at which column has missing values:*/;
+108        proc means data=sastele.NEW_WIRELESS_FIXED nmiss min mean max;
+109        var _numeric_;
+110        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+111        *DROP DUPLICATE OBSERVATION IF EXIST;
+112        PROC SORT DATA=sastele.NEW_WIRELESS_FIXED  NODUPKEY;
+113         BY Acctno;
+114        RUN;
+NOTE: PROC SORT data=SASTELE.NEW_WIRELESS_FIXED
+
+NOTE: There were 60 observations read from the data set SASTELE.NEW_WIRELESS_FIXED.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set SASTELE.NEW_WIRELESS_FIXED has 60 observations and 10 variables.
+NOTE: PROC SORT statement used.
+115
+116        /* REPLACING MISSING VALUES OF AGE  WITH MEDIAN */
+117        PROC STDIZE DATA=sastele.NEW_WIRELESS_FIXED
+118        	OUT=sastele.NEW_WIRELESS_FIXED
+119        	reponly method=median;
+120        	VAR AGE ;
+121        RUN;
+NOTE: PROC STDIZE data=SASTELE.NEW_WIRELESS_FIXED
+
+NOTE: PROC STDIZE: Wrote 60 rows to SASTELE.NEW_WIRELESS_FIXED
+122
+123        /* REPLACING MISSING VALUES OF SALES  WITH MEAN */
+124
+125        PROC STDIZE DATA=sastele.NEW_WIRELESS_FIXED
+126        	OUT=sastele.NEW_WIRELESS_FIXED
+127        	reponly method=median;
+128        	VAR Sales ;
+129        RUN;
+NOTE: PROC STDIZE data=SASTELE.NEW_WIRELESS_FIXED
+
+NOTE: PROC STDIZE: Wrote 60 rows to SASTELE.NEW_WIRELESS_FIXED
+130
+131        /* REPLACING MISSING VALUES OF AGE  WITH MODE */

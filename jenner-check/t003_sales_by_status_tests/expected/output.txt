@@ -1,0 +1,84 @@
+                                                   The Jenner System               07:55 Monday, November 30, 2026     1
+
+                                                   The GLM Procedure
+                                                Class Level Information       
+
+                                         Class       Levels  Values           
+                                         --------  --------  -----------------
+                                         Status           2  Active Not_Active
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                   The GLM Procedure
+                                               Dependent Variable: Sales                         
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                   1        1958.300     1958.300      0.03    0.8587
+                       Error                  58     3551283.042    61229.018                    
+                       Corrected Total        59     3553241.341                                 
+
+                                       R-Square  Coeff Var  Root MSE  Sales Mean
+                                       --------  ---------  --------  ----------
+                                       0.000551   60.79055  247.4450    407.0452
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Status           1  1958.299789  1958.299789      0.03    0.8587
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Status           1  1958.299789  1958.299789      0.03    0.8587
+
+                                                Means for Effect: Status         
+
+                                       Level            Mean    Std Dev         N
+                                       ----------  ---------  ---------  --------
+                                       Active      411.39211  254.59360        38
+                                       Not_Active  399.53682  234.31976        22
+
+                                       Levene's Test for Homogeneity of Variance
+
+                                       Statistic    Pr > F
+                                       ---------  --------
+                                          0.5604    0.4571
+
+                                                Welch's ANOVA for Sales        
+
+                                         Source          DF   F Value    Pr > F
+                                         --------  --------  --------  --------
+                                         Status      1.0000      0.03    0.8557
+                                         Error      47.0429                    
+
+                                                   The Jenner System               07:55 Monday, November 30, 2026     2
+
+                                                  The TTEST Procedure
+                                                    Variable:  Sales
+
+                 Status      Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 Active                           38     411.4     254.6   41.3005   30.9700     881.1
+                 Not_Active                       22     399.5     234.3   49.9571   99.8300     790.1
+                 Diff (1-2)  Pooled                    11.8553     247.4   66.2905                    
+                 Diff (1-2)  Satterthwaite             11.8553             64.8186                    
+
+                                                         95% CL Mean                  95% CL Std Dev
+                 Status      Method             Mean     Lower     Upper   Std Dev     Lower     Upper
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 Active                        411.4     327.7     495.1     254.6     207.6     329.4
+                 Not_Active                    399.5     295.6     503.4     234.3     180.3     334.9
+                 Diff (1-2)  Pooled          11.8553    -120.8     144.6     247.4     209.5     302.4
+                 Diff (1-2)  Satterthwaite   11.8553    -118.5     142.3                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            58      0.18    0.8587
+                                 Satterthwaite  Unequal      47.043      0.18    0.8557
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        37        21      1.18    0.6991
+

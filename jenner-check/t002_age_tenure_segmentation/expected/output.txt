@@ -1,0 +1,47 @@
+                               Distribution of Age Group Province for Activated Accounts                               1
+                                                                                   07:55 Monday, November 30, 2026
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                           Age_group    Frequency    Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           21-40               18     47.37           18        47.37
+                           41-60                8     21.05           26        68.42
+                           60 >                 9     23.68           35        92.11
+                           < 20                 3      7.89           38       100.00
+
+                                                                 Cumulative    Cumulative
+                           Province    Frequency    Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           AB                  6     17.65            6        17.65
+                           BC                  6     17.65           12        35.29
+                           MB                  5     14.71           17        50.00
+                           NS                  3      8.82           20        58.82
+                           ON                  5     14.71           25        73.53
+                           QC                  9     26.47           34       100.00
+
+                                                 Frequency Missing = 4
+                             Distribution of Age Group Province  for Deactivated Accounts                              2
+                                                                                   07:55 Monday, November 30, 2026
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                           Age_group    Frequency    Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           21-40                9     40.91            9        40.91
+                           41-60               12     54.55           21        95.45
+                           < 20                 1      4.55           22       100.00
+
+                                                                 Cumulative    Cumulative
+                           Province    Frequency    Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           AB                  3     14.29            3        14.29
+                           BC                  4     19.05            7        33.33
+                           MB                  3     14.29           10        47.62
+                           NS                  6     28.57           16        76.19
+                           ON                  3     14.29           19        90.48
+                           QC                  2      9.52           21       100.00
+
+                                                 Frequency Missing = 1
